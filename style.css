@@ -1,0 +1,212 @@
+/* ========== 1. DESIGN TOKENS (colors, sizes) ========== */
+:root {
+  --bg: #e9eef5;
+  --surface: #ffffff;
+  --ink: #12263f;
+  --muted: #64748b;
+  --line: #dbe3ee;
+  --accent: #0d9488;
+  --accent-dark: #0f766e;
+  --high: #e11d48;
+  --medium: #f59e0b;
+  --low: #64748b;
+  --radius: 14px;
+}
+
+/* ========== 2. PAGE BASICS ========== */
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  padding: 40px 16px;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: "Manrope", "Segoe UI", Arial, sans-serif;
+  line-height: 1.5;
+}
+
+button, input, select { font-family: inherit; font-size: 1rem; }
+
+:focus-visible {
+  outline: 3px solid rgba(13, 148, 136, 0.45);
+  outline-offset: 2px;
+}
+
+/* ========== 3. MAIN PANEL ========== */
+.app {
+  max-width: 620px;
+  margin: 0 auto;
+  padding: 32px;
+  background: var(--surface);
+  border-radius: 20px;
+  box-shadow: 0 20px 50px rgba(18, 38, 63, 0.12);
+}
+
+/* ========== 4. HEADER AND PROGRESS ========== */
+.date { margin: 0; color: var(--muted); font-weight: 500; }
+
+h1 {
+  margin: 2px 0 16px;
+  font-size: 2.2rem;
+  font-weight: 800;
+  letter-spacing: -1px;
+}
+
+.progress {
+  height: 8px;
+  background: var(--line);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.progress-bar {
+  width: 0;
+  height: 100%;
+  background: var(--accent);
+  border-radius: 999px;
+  transition: width 0.4s ease;
+}
+
+.summary { margin: 8px 0 24px; color: var(--muted); font-size: 0.95rem; }
+
+/* ========== 5. ADD FORM ========== */
+.add-form { display: flex; flex-direction: column; gap: 10px; margin-bottom: 22px; }
+
+.add-form input[type="text"] {
+  padding: 14px 16px;
+  border: 1.5px solid var(--line);
+  border-radius: 10px;
+  transition: border-color 0.2s;
+}
+
+.add-row { display: grid; grid-template-columns: 1fr 1fr auto; gap: 10px; }
+
+.add-row select,
+.add-row input[type="date"] {
+  padding: 11px 12px;
+  background: var(--surface);
+  color: var(--ink);
+  border: 1.5px solid var(--line);
+  border-radius: 10px;
+}
+
+.add-form input:focus,
+.add-row select:focus { border-color: var(--accent); outline: none; }
+
+.btn-add {
+  padding: 11px 22px;
+  background: var(--accent);
+  color: #fff;
+  border: none;
+  border-radius: 10px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.btn-add:hover { background: var(--accent-dark); }
+
+/* ========== 6. FILTER TABS ========== */
+.filters { display: flex; gap: 6px; margin-bottom: 14px; }
+
+.filter {
+  padding: 7px 16px;
+  background: transparent;
+  color: var(--muted);
+  border: none;
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+}
+.filter:hover { background: var(--bg); }
+.filter.active { background: var(--ink); color: #fff; }
+
+/* ========== 7. TASK LIST ========== */
+.task-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+
+.task {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 16px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-left: 5px solid var(--low);
+  border-radius: 10px;
+  animation: pop 0.2s ease;
+}
+.task[data-priority="high"]   { border-left-color: var(--high); }
+.task[data-priority="medium"] { border-left-color: var(--medium); }
+.task[data-priority="low"]    { border-left-color: var(--low); }
+
+.task input[type="checkbox"] {
+  width: 22px;
+  height: 22px;
+  flex-shrink: 0;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+
+.task-body { flex: 1; min-width: 0; }
+.task-text { display: block; font-weight: 600; overflow-wrap: anywhere; }
+.task-due { display: block; font-size: 0.85rem; color: var(--muted); }
+.task-due.overdue { color: var(--high); font-weight: 700; }
+
+.task.done .task-text { text-decoration: line-through; color: var(--muted); font-weight: 500; }
+.task.done { background: #f8fafc; }
+
+.btn-delete {
+  padding: 6px 10px;
+  background: transparent;
+  color: var(--muted);
+  border: none;
+  border-radius: 8px;
+  font-size: 1.4rem;
+  line-height: 1;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+}
+.btn-delete:hover { background: #ffe4e6; color: var(--high); }
+
+@keyframes pop {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: none; }
+}
+
+/* ========== 8. EMPTY STATE AND FOOTER ========== */
+.empty { margin: 24px 0; text-align: center; color: var(--muted); }
+
+.footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 22px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.btn-clear {
+  padding: 6px 12px;
+  background: transparent;
+  color: var(--muted);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+}
+.btn-clear:hover { background: var(--high); border-color: var(--high); color: #fff; }
+
+/* ========== 9. PHONES AND ACCESSIBILITY ========== */
+@media (max-width: 560px) {
+  .app { padding: 22px 18px; }
+  .add-row { grid-template-columns: 1fr; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+}
